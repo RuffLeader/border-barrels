@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Breweries | Border Barrels</title>
+  <title>Independent Australian Breweries | Border Barrels</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -354,6 +354,14 @@
 
 <script src="/breweries.js"></script>
 <script>
+function slugifyBrewery(name) {
+  return name.toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/-+/g, '-')
+    .trim().replace(/^-+|-+$/g, '');
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("breweryGrid");
   const searchBar = document.getElementById("searchBar");
@@ -442,7 +450,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="bottom-content">
           <h2>
-            <a href="brewery.html?name=${encodeURIComponent(b.name)}" class="brewery-link">
+            <a href="${slugifyBrewery(b.name)}.html" class="brewery-link">
               ${b.name}
             </a>
           </h2>
@@ -608,7 +616,7 @@ breweries.forEach(b => {
           <small>${t.name}</small><br>
           <small>${t.address}</small><br><br>
           ${statusBadge}${closedBadge}<br><br>
-          <a href="brewery.html?name=${encodeURIComponent(b.name)}"
+          <a href="${slugifyBrewery(b.name)}.html"
              style="background:#002157;color:white;padding:4px 10px;border-radius:4px;text-decoration:none;font-size:0.85rem">
             View Brewery →
           </a>
@@ -635,7 +643,7 @@ breweries.forEach(b => {
         <strong>${b.name}</strong><br>
         <small>${b.city}, ${b.state}</small><br><br>
         ${statusBadge}${closedBadge}<br><br>
-        <a href="brewery.html?name=${encodeURIComponent(b.name)}"
+        <a href="${slugifyBrewery(b.name)}.html"
            style="background:#002157;color:white;padding:4px 10px;border-radius:4px;text-decoration:none;font-size:0.85rem">
           View Brewery →
         </a>
