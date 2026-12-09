@@ -1449,7 +1449,14 @@
             body: { imageBase64: base64, mimeType, overrideClub, fallbackDate }
           });
 
-          if (error) throw new Error(error.message);
+          if (error) {
+  let detail = error.message;
+  if (error.context && typeof error.context.json === 'function') {
+    const errBody = await error.context.json().catch(() => null);
+    if (errBody?.error) detail = errBody.error;
+  }
+  throw new Error(detail);
+}
           if (data?.error) throw new Error(data.error);
           if (Array.isArray(data?.shots)) {
             const stamped = data.shots.map(s => ({
