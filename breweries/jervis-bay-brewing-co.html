@@ -533,7 +533,24 @@
   </div>
 </main>
 
-
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+    <div class="modal-body">
+      <div id="modal-img"></div>
+      <div class="modal-style-tag" id="modal-style"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-brewery" id="modal-brewery"></div>
+      <div class="modal-stats" id="modal-stats"></div>
+      <div class="modal-score-breakdown" id="modal-score-breakdown"></div>
+      <div class="modal-description" id="modal-description"></div>
+      <div class="modal-btn-row">
+        <a class="modal-ep-btn" id="modal-ep-btn" href="#">🎧 Listen to Episode</a>
+        <a class="modal-untappd-btn" id="modal-untappd-btn" href="#" target="_blank" rel="noopener noreferrer">🍺 Untappd</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer class="site-footer">
   <div class="footer-inner">
@@ -881,7 +898,7 @@
   
 
   // Static page: override query param with hardcoded brewery name
-  function getQueryParam(p) { return 'Jervis Bay Brewing Co'; }
+  function getQueryParam(p) { return "Jervis Bay Brewing Co"; }
   document.addEventListener('DOMContentLoaded', renderBreweryPage);
 </script>
 </body>

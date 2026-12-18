@@ -165,13 +165,10 @@ HEADER_HTML = header_m.group(1) if header_m else "<!-- header not found -->"
 footer_m = re.search(r'(<footer class="site-footer">.*?</footer>)', template, re.DOTALL)
 FOOTER_HTML = footer_m.group(1) if footer_m else "<!-- footer not found -->"
 
-# Extract the beer modal overlay HTML
-modal_m = re.search(r'(<!-- Beer detail modal -->.*?<!-- end modal -->)', template, re.DOTALL)
-if not modal_m:
-    modal_m = re.search(r'(<div id="modal-overlay".*?</div>\s*<!-- end modal)', template, re.DOTALL)
-# Fallback: grab the modal-overlay div
-modal_m2 = re.search(r'(<div id="modal-overlay".*?(?=<script))', template, re.DOTALL)
-MODAL_HTML = modal_m2.group(1).strip() if modal_m2 else ""
+# Extract the beer modal overlay HTML (right before <footer class="site-footer">)
+modal_m = re.search(r'(<div class="modal-overlay" id="modal-overlay">.*?)(?=\s*<footer)', template, re.DOTALL)
+assert modal_m, "Could not find modal-overlay in brewery.html"
+MODAL_HTML = modal_m.group(1).strip()
 
 # Extract the JS section (everything from <script src="/breweries.js" to </body>)
 # We want to reuse the full brewery/beer-loading, flip-card, + modal JS from the template
@@ -282,9 +279,8 @@ def render_brewery_page(b):
         beer_heading = f'<h2 class="section-heading">{beer_count} Beer{"s" if beer_count != 1 else ""} Reviewed</h2>'
 
     # Build a JS shim that overrides getQueryParam to return the hardcoded name
-    # We inject this BEFORE the closing </script> in the JS block
-    name_escaped = name.replace("'", "\\'").replace("\\", "\\\\")
-    shim = f"\n\n  // Static page: override query param with hardcoded brewery name\n  function getQueryParam(p) {{ return '{name_escaped}'; }}\n"
+    # Use json.dumps(name) so apostrophes/quotes/backslashes are safely escaped
+    shim = f"\n\n  // Static page: override query param with hardcoded brewery name\n  function getQueryParam(p) {{ return {json.dumps(name)}; }}\n"
 
     # Insert shim before the DOMContentLoaded listener line
     js_block_for_page = JS_BLOCK.replace(
