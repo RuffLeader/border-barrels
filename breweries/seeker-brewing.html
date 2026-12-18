@@ -6,6 +6,8 @@
   <title>Seeker Brewing | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/seeker-brewing.html">
   <meta name="description" content="Seeker Brewing – independent Australian craft brewery from Unanderra, New South Wales. 4 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Seeker Brewing, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/seeker-brewing.png" alt="Seeker Brewing logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/seeker-brewing.png" alt="Seeker Brewing logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Seeker Brewing</h1>
-    <p class="brew-location">Unanderra, New South Wales</p>
+      <h1 class="brew-name">Seeker Brewing</h1>
+      <p class="brew-location">Unanderra, New South Wales</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Seeker Brewing is a craft brewery situated in Unanderra, New South Wales. The brewery is known for its award-winning beers, including the Mystic NEIPA. Seeker Brewing offers a rotating selection of 16 taps, featuring their own brews alongside local wines and non-alcoholic options. Their venue also serves wood-fired pizzas and hosts regular live music events. The brewery's atmosphere is vibrant and community-focused, reflecting the founders' passion for great beer and live music. Seeker Brewing has become a popular destination for craft beer enthusiasts in the Illawarra region, offering a unique blend of quality brews and entertainment.</p>
+
+      <div class="brew-links"><a href="https://www.seekerbrewing.com/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/seekerbrew" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Seeker Brewing is a craft brewery situated in Unanderra, New South Wales. The brewery is known for its award-winning beers, including the Mystic NEIPA. Seeker Brewing offers a rotating selection of 16 taps, featuring their own brews alongside local wines and non-alcoholic options. Their venue also serves wood-fired pizzas and hosts regular live music events. The brewery's atmosphere is vibrant and community-focused, reflecting the founders' passion for great beer and live music. Seeker Brewing has become a popular destination for craft beer enthusiasts in the Illawarra region, offering a unique blend of quality brews and entertainment.</p>
-
-    <div class="brew-links"><a href="https://www.seekerbrewing.com/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/seekerbrew" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/seeker-taproom.jpg" alt="Seeker Brewing" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">4 Beers Reviewed</h2>
+    <h2 class="section-heading">4 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

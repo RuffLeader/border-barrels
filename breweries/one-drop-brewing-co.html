@@ -6,6 +6,8 @@
   <title>One Drop Brewing Co. | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/one-drop-brewing-co.html">
   <meta name="description" content="One Drop Brewing Co. – independent Australian craft brewery from Botany, New South Wales. 6 beers reviewed on Border Barrels.">
   <meta name="keywords" content="One Drop Brewing Co., Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/one-drop-brewing-co.png" alt="One Drop Brewing Co. logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/one-drop-brewing-co.png" alt="One Drop Brewing Co. logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">One Drop Brewing Co.</h1>
-    <p class="brew-location">Botany, New South Wales</p>
+      <h1 class="brew-name">One Drop Brewing Co.</h1>
+      <p class="brew-location">Botany, New South Wales</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">One Drop Brewing Co is a brewery and beer garden located in Botany, New South Wales. Founded in 2019 by Clay and Meg, the brewery is inspired by the foundational ideals of reggae music, emphasizing community, freedom, and creative self-expression. The brewery offers a variety of beers and fosters a vibrant atmosphere, aiming to connect people through a shared love of good times and quality brews. One Drop Brewing Co continues to be a beloved establishment in the Botany area.</p>
+
+      <div class="brew-links"><a href="https://www.onedropbrewingco.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/onedropbrewingco" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">One Drop Brewing Co is a brewery and beer garden located in Botany, New South Wales. Founded in 2019 by Clay and Meg, the brewery is inspired by the foundational ideals of reggae music, emphasizing community, freedom, and creative self-expression. The brewery offers a variety of beers and fosters a vibrant atmosphere, aiming to connect people through a shared love of good times and quality brews. One Drop Brewing Co continues to be a beloved establishment in the Botany area.</p>
-
-    <div class="brew-links"><a href="https://www.onedropbrewingco.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/onedropbrewingco" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/one-drop-taproom.jpg" alt="One Drop Brewing Co" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">6 Beers Reviewed</h2>
+    <h2 class="section-heading">6 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

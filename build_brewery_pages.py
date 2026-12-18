@@ -173,9 +173,9 @@ if not modal_m:
 modal_m2 = re.search(r'(<div id="modal-overlay".*?(?=<script))', template, re.DOTALL)
 MODAL_HTML = modal_m2.group(1).strip() if modal_m2 else ""
 
-# Extract the JS section (everything from first <script src=... to </body>)
-# We want to reuse the beer-loading + modal JS from the template
-script_m = re.search(r'(<script src="/beers\.js".*?)(?=</body>)', template, re.DOTALL)
+# Extract the JS section (everything from <script src="/breweries.js" to </body>)
+# We want to reuse the full brewery/beer-loading, flip-card, + modal JS from the template
+script_m = re.search(r'(<script src="/breweries\.js".*?)(?=</body>)', template, re.DOTALL)
 JS_BLOCK = script_m.group(1).strip() if script_m else ""
 
 # Extract inline styles from the template <style> block
@@ -449,28 +449,30 @@ def render_brewery_page(b):
 {HEADER_HTML}
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    {f'<img src="{logo}" alt="{name} logo" class="brew-logo" loading="lazy">' if logo else ''}
+      {f'<img src="{logo}" alt="{name} logo" class="brew-logo" loading="lazy">' if logo else ''}
 
-    <h1 class="brew-name">{name}</h1>
-    {f'<p class="brew-location">{location}</p>' if location else ''}
+      <h1 class="brew-name">{name}</h1>
+      {f'<p class="brew-location">{location}</p>' if location else ''}
 
-    <div class="brew-badges">
-      {''.join(badges)}
+      <div class="brew-badges">
+        {''.join(badges)}
+      </div>
+
+      {f'<p class="brew-description">{desc}</p>' if desc else ''}
+
+      {f'<div class="brew-links">{links_html}</div>' if links_html else ''}
     </div>
 
-    {f'<p class="brew-description">{desc}</p>' if desc else ''}
+    {taproom_html}
 
-    {f'<div class="brew-links">{links_html}</div>' if links_html else ''}
+    {beer_heading}
+
+    <div id="beers-grid"></div>
   </div>
-
-  {taproom_html}
-
-  {beer_heading}
-
-  <div id="beers-grid"></div>
 </main>
 
 {MODAL_HTML}

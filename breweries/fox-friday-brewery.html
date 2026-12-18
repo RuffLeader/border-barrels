@@ -6,6 +6,8 @@
   <title>Fox Friday Brewery | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/fox-friday-brewery.html">
   <meta name="description" content="(Closed) Fox Friday Brewery – independent Australian craft brewery from Hobart, Tasmania. 3 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Fox Friday Brewery, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -471,8 +473,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -498,28 +498,30 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/fox-friday-brewery.png" alt="Fox Friday Brewery logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/fox-friday-brewery.png" alt="Fox Friday Brewery logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Fox Friday Brewery</h1>
-    <p class="brew-location">Hobart, Tasmania</p>
+      <h1 class="brew-name">Fox Friday Brewery</h1>
+      <p class="brew-location">Hobart, Tasmania</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span><span class="brew-badge badge-closed">Closed</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span><span class="brew-badge badge-closed">Closed</span>
+      </div>
+
+      <p class="brew-description">Fox Friday Brewery was a Tasmanian-based craft brewery known for its hop-forward beers. The brewery operated taprooms in Hobart, Melbourne, and Perth, offering a variety of craft beers in each location. In 2025, Fox Friday entered voluntary administration due to significant financial challenges, including delays and eventual liquidation of their lender, Falcon Capital. Following the administration, Mountain Culture, an Australian craft brewery, acquired Fox Friday's assets, including its hospitality venues and production breweries. The acquisition allowed Mountain Culture to expand its presence into Tasmania, continuing the legacy of Fox Friday's commitment to quality craft beer.</p>
+
+      <div class="brew-links"><a href="https://www.foxfriday.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/foxfridaybrewery" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Fox Friday Brewery was a Tasmanian-based craft brewery known for its hop-forward beers. The brewery operated taprooms in Hobart, Melbourne, and Perth, offering a variety of craft beers in each location. In 2025, Fox Friday entered voluntary administration due to significant financial challenges, including delays and eventual liquidation of their lender, Falcon Capital. Following the administration, Mountain Culture, an Australian craft brewery, acquired Fox Friday's assets, including its hospitality venues and production breweries. The acquisition allowed Mountain Culture to expand its presence into Tasmania, continuing the legacy of Fox Friday's commitment to quality craft beer.</p>
+    
 
-    <div class="brew-links"><a href="https://www.foxfriday.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/foxfridaybrewery" target="_blank" rel="noopener">📷 Instagram</a></div>
+    <h2 class="section-heading">3 Beers Reviewed</h2>
+
+    <div id="beers-grid"></div>
   </div>
-
-  
-
-  <h2 class="section-heading">3 Beers Reviewed</h2>
-
-  <div id="beers-grid"></div>
 </main>
 
 
@@ -593,6 +595,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -601,10 +604,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

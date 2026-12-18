@@ -6,6 +6,8 @@
   <title>Working Title Brew Co. | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/working-title-brew-co.html">
   <meta name="description" content="Working Title Brew Co. – independent Australian craft brewery from Newstead, Queensland. 3 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Working Title Brew Co., Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/working-title-brew-co.png" alt="Working Title Brew Co. logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/working-title-brew-co.png" alt="Working Title Brew Co. logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Working Title Brew Co.</h1>
-    <p class="brew-location">Newstead, Queensland</p>
+      <h1 class="brew-name">Working Title Brew Co.</h1>
+      <p class="brew-location">Newstead, Queensland</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Working Title Brew Co. is a craft brewery located in Brisbane, Queensland. The brewery is known for its experimental approach to brewing, offering a range of innovative beers that push the boundaries of traditional styles. Their offerings include a variety of brews, often featuring unique ingredients and flavor profiles. The brewery's venue provides a space for patrons to enjoy their creations, with a focus on fostering a community of beer enthusiasts. Working Title Brew Co continues to contribute to Brisbane's dynamic craft beer scene, offering exciting and unconventional brews.</p>
+
+      <div class="brew-links"><a href="https://workingtitlebrew.co/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/workingtitlebrew.co" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Working Title Brew Co. is a craft brewery located in Brisbane, Queensland. The brewery is known for its experimental approach to brewing, offering a range of innovative beers that push the boundaries of traditional styles. Their offerings include a variety of brews, often featuring unique ingredients and flavor profiles. The brewery's venue provides a space for patrons to enjoy their creations, with a focus on fostering a community of beer enthusiasts. Working Title Brew Co continues to contribute to Brisbane's dynamic craft beer scene, offering exciting and unconventional brews.</p>
-
-    <div class="brew-links"><a href="https://workingtitlebrew.co/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/workingtitlebrew.co" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/working-title-taproom.jpg" alt="Working Title Brew Co." loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">3 Beers Reviewed</h2>
+    <h2 class="section-heading">3 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

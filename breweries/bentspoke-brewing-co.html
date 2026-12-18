@@ -6,6 +6,8 @@
   <title>BentSpoke Brewing Co. | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/bentspoke-brewing-co.html">
   <meta name="description" content="BentSpoke Brewing Co. – independent Australian craft brewery from Braddon, ACT. 6 beers reviewed on Border Barrels.">
   <meta name="keywords" content="BentSpoke Brewing Co., Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/bentspoke-brewing-co.png" alt="BentSpoke Brewing Co. logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/bentspoke-brewing-co.png" alt="BentSpoke Brewing Co. logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">BentSpoke Brewing Co.</h1>
-    <p class="brew-location">Braddon, ACT</p>
+      <h1 class="brew-name">BentSpoke Brewing Co.</h1>
+      <p class="brew-location">Braddon, ACT</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">BentSpoke Brewing Co. is a Canberra-based brewing company founded in 2014 by brewers Richard Watkins and Tracy Margrain. The brewery operates a brewpub in the central Canberra suburb of Braddon and a commercial brewing and canning facility in the Canberra light-industrial estate of Mitchell. BentSpoke Brewing Co acknowledges the Ngunnawal peoples, the Traditional Custodians of the Canberra region, and recognizes their continuous connection to culture, community, and Country. Their brewpub showcases a significant range of Canberra and Australian-made spirits, and local farmers collect spent grain from the brewery as feed for their livestock.</p>
+
+      <div class="brew-links"><a href="https://www.bentspokebrewing.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/BentSpokeBeer" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">BentSpoke Brewing Co. is a Canberra-based brewing company founded in 2014 by brewers Richard Watkins and Tracy Margrain. The brewery operates a brewpub in the central Canberra suburb of Braddon and a commercial brewing and canning facility in the Canberra light-industrial estate of Mitchell. BentSpoke Brewing Co acknowledges the Ngunnawal peoples, the Traditional Custodians of the Canberra region, and recognizes their continuous connection to culture, community, and Country. Their brewpub showcases a significant range of Canberra and Australian-made spirits, and local farmers collect spent grain from the brewery as feed for their livestock.</p>
-
-    <div class="brew-links"><a href="https://www.bentspokebrewing.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/BentSpokeBeer" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/bentspoke-taproom.jpg" alt="BentSpoke Brewing Co." loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">6 Beers Reviewed</h2>
+    <h2 class="section-heading">6 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

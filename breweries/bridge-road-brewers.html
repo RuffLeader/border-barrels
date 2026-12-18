@@ -6,6 +6,8 @@
   <title>Bridge Road Brewers | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/bridge-road-brewers.html">
   <meta name="description" content="Bridge Road Brewers – independent Australian craft brewery from Beechworth, Victoria. 4 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Bridge Road Brewers, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/bridge-road-brewers.png" alt="Bridge Road Brewers logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/bridge-road-brewers.png" alt="Bridge Road Brewers logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Bridge Road Brewers</h1>
-    <p class="brew-location">Beechworth, Victoria</p>
+      <h1 class="brew-name">Bridge Road Brewers</h1>
+      <p class="brew-location">Beechworth, Victoria</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Bridge Road Brewers officially began its journey in 2006 in Beechworth, born from a family’s passion and a backyard brew setup. Its current HQ features a 340-seat taproom, a pizzeria, and a 25 hL brewhouse, embodying the founders’ values of independence, authenticity, and quality. The venue itself is steeped in history, housed in a circa 1850s Victorian gold-rush coach house and stables. It’s become a beloved family-friendly destination, boasting a large beer garden, kids’ play area, and creative offerings—from spent-grain bread and wood-fired pizzas to locally inspired experimental beers.</p>
+
+      <div class="brew-links"><a href="https://bridgeroadbrewers.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/bridgeroadbrewers" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Bridge Road Brewers officially began its journey in 2006 in Beechworth, born from a family’s passion and a backyard brew setup. Its current HQ features a 340-seat taproom, a pizzeria, and a 25 hL brewhouse, embodying the founders’ values of independence, authenticity, and quality. The venue itself is steeped in history, housed in a circa 1850s Victorian gold-rush coach house and stables. It’s become a beloved family-friendly destination, boasting a large beer garden, kids’ play area, and creative offerings—from spent-grain bread and wood-fired pizzas to locally inspired experimental beers.</p>
-
-    <div class="brew-links"><a href="https://bridgeroadbrewers.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/bridgeroadbrewers" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/bridge-road-beechworth.jpg" alt="Beechworth" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -542,9 +543,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">4 Beers Reviewed</h2>
+    <h2 class="section-heading">4 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -618,6 +620,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -626,10 +629,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

@@ -6,6 +6,8 @@
   <title>Tar Barrel Brewery & Distillery | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/tar-barrel-brewery-distillery.html">
   <meta name="description" content="Tar Barrel Brewery & Distillery – independent Australian craft brewery from Mornington, Victoria. 5 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Tar Barrel Brewery & Distillery, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/tar-barrel-brewery.png" alt="Tar Barrel Brewery & Distillery logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/tar-barrel-brewery.png" alt="Tar Barrel Brewery & Distillery logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Tar Barrel Brewery & Distillery</h1>
-    <p class="brew-location">Mornington, Victoria</p>
+      <h1 class="brew-name">Tar Barrel Brewery & Distillery</h1>
+      <p class="brew-location">Mornington, Victoria</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Tar Barrel Brewery & Distillery is a craft brewery and distillery situated in Mornington, Victoria. The venue, located at 72 Watt Road, is known for its handcrafted beers and spirits, including whiskey and gin. The name 'Tar Barrel' originates from the area's history, where road builders stored tar barrels during road construction. The brewery and distillery offer a range of experiences, including beer tasting paddles, brewery and distillery tours, and wood-fired pizzas. The relaxed and casual venue features a beer garden, an indoor hanging garden, and a mezzanine overlooking the brewing and distilling areas. It is also dog-friendly, making it a popular spot for individuals, groups, and families to enjoy a drink and a meal.</p>
+
+      <div class="brew-links"><a href="https://tarbarrel.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/tar.barrel" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Tar Barrel Brewery & Distillery is a craft brewery and distillery situated in Mornington, Victoria. The venue, located at 72 Watt Road, is known for its handcrafted beers and spirits, including whiskey and gin. The name 'Tar Barrel' originates from the area's history, where road builders stored tar barrels during road construction. The brewery and distillery offer a range of experiences, including beer tasting paddles, brewery and distillery tours, and wood-fired pizzas. The relaxed and casual venue features a beer garden, an indoor hanging garden, and a mezzanine overlooking the brewing and distilling areas. It is also dog-friendly, making it a popular spot for individuals, groups, and families to enjoy a drink and a meal.</p>
-
-    <div class="brew-links"><a href="https://tarbarrel.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/tar.barrel" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/tar-barrel-taproom.jpg" alt="Tar Barrel Brewery & Distillery" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">5 Beers Reviewed</h2>
+    <h2 class="section-heading">5 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

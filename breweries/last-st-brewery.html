@@ -6,6 +6,8 @@
   <title>Last St Brewery | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/last-st-brewery.html">
   <meta name="description" content="Last St Brewery – independent Australian craft brewery from Beechworth, Victoria. 6 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Last St Brewery, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/last-st.png" alt="Last St Brewery logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/last-st.png" alt="Last St Brewery logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Last St Brewery</h1>
-    <p class="brew-location">Beechworth, Victoria</p>
+      <h1 class="brew-name">Last St Brewery</h1>
+      <p class="brew-location">Beechworth, Victoria</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Last St Brewery is a historic, family-friendly beverage producer situated in the heart of Beechworth in Victoria's High Country. Originally established in 1865 (and historically known as Billson's), it stands as one of Australia’s oldest continuously operating production sites. Their philosophy centers around honoring time-tested craft techniques, using pure local spring water to handcraft an extensive lineup that spans classic brewed beers, small-batch spirits, and their iconic, traditional fruit cordials and sodas. They offer a diverse, crowd-pleasing range designed so every visitor finds something to enjoy—from traditional ales and craft spirits to dozens of nostalgic cordial flavors. Their lovingly restored 1920s-era facility operates as a vibrant tourist destination featuring a main tasting bar for complimentary samples, an on-site restaurant and beer garden, a speakeasy cocktail bar, and guided historical venue tours.</p>
+
+      <div class="brew-links"><a href="https://lastst.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/laststbrewery" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Last St Brewery is a historic, family-friendly beverage producer situated in the heart of Beechworth in Victoria's High Country. Originally established in 1865 (and historically known as Billson's), it stands as one of Australia’s oldest continuously operating production sites. Their philosophy centers around honoring time-tested craft techniques, using pure local spring water to handcraft an extensive lineup that spans classic brewed beers, small-batch spirits, and their iconic, traditional fruit cordials and sodas. They offer a diverse, crowd-pleasing range designed so every visitor finds something to enjoy—from traditional ales and craft spirits to dozens of nostalgic cordial flavors. Their lovingly restored 1920s-era facility operates as a vibrant tourist destination featuring a main tasting bar for complimentary samples, an on-site restaurant and beer garden, a speakeasy cocktail bar, and guided historical venue tours.</p>
-
-    <div class="brew-links"><a href="https://lastst.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/laststbrewery" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/last-st-brewery.jfif" alt="Last St Brewery" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -534,9 +535,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">6 Beers Reviewed</h2>
+    <h2 class="section-heading">6 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -610,6 +612,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -618,10 +621,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

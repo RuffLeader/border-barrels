@@ -6,6 +6,8 @@
   <title>Mountain Monk Brewers | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/mountain-monk-brewers.html">
   <meta name="description" content="Mountain Monk Brewers – independent Australian craft brewery from Mount Beauty, Victoria. 4 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Mountain Monk Brewers, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/mountain-monk.png" alt="Mountain Monk Brewers logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/mountain-monk.png" alt="Mountain Monk Brewers logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Mountain Monk Brewers</h1>
-    <p class="brew-location">Mount Beauty, Victoria</p>
+      <h1 class="brew-name">Mountain Monk Brewers</h1>
+      <p class="brew-location">Mount Beauty, Victoria</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Nestled into the base of Victoria’s highest mountain, Mount Bogong, lies the picturesque township of Mount Beauty. Back in 2017, after being closed for 2 years, Mount Beauty’s local watering hole reopened its doors as West Peak Hotel, a family-owned business, brothers Steve and Mick, and cousin Matt, alongside their partners Bec, Steph and Lucy purchased the once thriving Mount Beauty Workman’s Club. However, they weren’t satisfied just yet and, rather, they wanted to create something more to really put their beautiful town on the map. With a passion for craft beer, prior knowledge and expertise, in 2022, the family decided to open up a 1,000 litre, three-vessel Brewtique brewery on site, thereby utilising the region’s crystal clear mountain water and quality hope and grain to make some bloody delicious beer. With more than ten beer varieties on offer and award-winning food up for grabs, Mountain Monk Brewers have become a destination of their own. The business is family-owned and the only accredited wholly veteran-owned brewery in Australia.</p>
+
+      <div class="brew-links"><a href="https://www.mountainmonkbrewers.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/mountainmonkbrewers/" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Nestled into the base of Victoria’s highest mountain, Mount Bogong, lies the picturesque township of Mount Beauty. Back in 2017, after being closed for 2 years, Mount Beauty’s local watering hole reopened its doors as West Peak Hotel, a family-owned business, brothers Steve and Mick, and cousin Matt, alongside their partners Bec, Steph and Lucy purchased the once thriving Mount Beauty Workman’s Club. However, they weren’t satisfied just yet and, rather, they wanted to create something more to really put their beautiful town on the map. With a passion for craft beer, prior knowledge and expertise, in 2022, the family decided to open up a 1,000 litre, three-vessel Brewtique brewery on site, thereby utilising the region’s crystal clear mountain water and quality hope and grain to make some bloody delicious beer. With more than ten beer varieties on offer and award-winning food up for grabs, Mountain Monk Brewers have become a destination of their own. The business is family-owned and the only accredited wholly veteran-owned brewery in Australia.</p>
-
-    <div class="brew-links"><a href="https://www.mountainmonkbrewers.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/mountainmonkbrewers/" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/mountain-monk-taproom.jpg" alt="Mountain Monk Brewers" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">4 Beers Reviewed</h2>
+    <h2 class="section-heading">4 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

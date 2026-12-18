@@ -6,6 +6,8 @@
   <title>Balter Brewing | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/balter-brewing.html">
   <meta name="description" content="Balter Brewing – Australian craft brewery from Currumbin, Queensland. 1 beer reviewed on Border Barrels.">
   <meta name="keywords" content="Balter Brewing, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/balter-brewing.png" alt="Balter Brewing logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/balter-brewing.png" alt="Balter Brewing logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Balter Brewing</h1>
-    <p class="brew-location">Currumbin, Queensland</p>
+      <h1 class="brew-name">Balter Brewing</h1>
+      <p class="brew-location">Currumbin, Queensland</p>
 
-    <div class="brew-badges">
-      
+      <div class="brew-badges">
+        
+      </div>
+
+      <p class="brew-description">Balter Brewing is an Australian craft brewery based in Currumbin, Queensland, established in 2016 by a group of Australian surfing champions, including Mick Fanning, Joel Parkinson, Josh Kerr, and Bede Durbidge. The brewery was sold to Carlton & United Breweries in 2019. Balter Brewing Company offers a variety of beer styles, including their full-time beers such as XPA, which is described as a pale beer with a 5.0% ABV and 30 IBU, characterized by its bold hop flavors. Their brewery, known as Balter HQ, serves as a tasting house and event hub, providing a space for visitors to tour the facility, taste the beers, and enjoy special events, great music, food vans, and a fun crew.</p>
+
+      <div class="brew-links"><a href="https://www.balter.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/balterbrewers" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Balter Brewing is an Australian craft brewery based in Currumbin, Queensland, established in 2016 by a group of Australian surfing champions, including Mick Fanning, Joel Parkinson, Josh Kerr, and Bede Durbidge. The brewery was sold to Carlton & United Breweries in 2019. Balter Brewing Company offers a variety of beer styles, including their full-time beers such as XPA, which is described as a pale beer with a 5.0% ABV and 30 IBU, characterized by its bold hop flavors. Their brewery, known as Balter HQ, serves as a tasting house and event hub, providing a space for visitors to tour the facility, taste the beers, and enjoy special events, great music, food vans, and a fun crew.</p>
-
-    <div class="brew-links"><a href="https://www.balter.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/balterbrewers" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/balter-taproom.jpg" alt="Balter Brewing" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">1 Beer Reviewed</h2>
+    <h2 class="section-heading">1 Beer Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

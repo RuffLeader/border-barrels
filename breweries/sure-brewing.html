@@ -6,6 +6,8 @@
   <title>SURE Brewing | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/sure-brewing.html">
   <meta name="description" content="SURE Brewing – independent Australian craft brewery from Melbourne, Victoria. 5 beers reviewed on Border Barrels.">
   <meta name="keywords" content="SURE Brewing, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -471,8 +473,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -498,28 +498,30 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/sure-brewing.png" alt="SURE Brewing logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/sure-brewing.png" alt="SURE Brewing logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">SURE Brewing</h1>
-    <p class="brew-location">Melbourne, Victoria</p>
+      <h1 class="brew-name">SURE Brewing</h1>
+      <p class="brew-location">Melbourne, Victoria</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">SURE Brewing is a craft brewery based in Melbourne, Victoria. The brewery was born out of a love for classic hops, styles, and flavor profiles, with beers made with care and attention. SURE Brewing offers a range of beers, including their 'Greatest Hits' and 'Future Classics', which are crafted to complement their unique approach to brewing. The brewery's approach combines traditional brewing techniques with modern influences, aiming to create beers that resonate with both classic beer enthusiasts and those seeking contemporary flavors. SURE Brewing continues to contribute to Melbourne's vibrant craft beer scene.</p>
+
+      <div class="brew-links"><a href="https://surebrewing.com/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/surebrewing" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">SURE Brewing is a craft brewery based in Melbourne, Victoria. The brewery was born out of a love for classic hops, styles, and flavor profiles, with beers made with care and attention. SURE Brewing offers a range of beers, including their 'Greatest Hits' and 'Future Classics', which are crafted to complement their unique approach to brewing. The brewery's approach combines traditional brewing techniques with modern influences, aiming to create beers that resonate with both classic beer enthusiasts and those seeking contemporary flavors. SURE Brewing continues to contribute to Melbourne's vibrant craft beer scene.</p>
+    
 
-    <div class="brew-links"><a href="https://surebrewing.com/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/surebrewing" target="_blank" rel="noopener">📷 Instagram</a></div>
+    <h2 class="section-heading">5 Beers Reviewed</h2>
+
+    <div id="beers-grid"></div>
   </div>
-
-  
-
-  <h2 class="section-heading">5 Beers Reviewed</h2>
-
-  <div id="beers-grid"></div>
 </main>
 
 
@@ -593,6 +595,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -601,10 +604,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

@@ -6,6 +6,8 @@
   <title>Dainton Beer | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/dainton-beer.html">
   <meta name="description" content="Dainton Beer – independent Australian craft brewery from Carrum Downs, Victoria. 4 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Dainton Beer, Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/dainton-beer.png" alt="Dainton Beer logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/dainton-beer.png" alt="Dainton Beer logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Dainton Beer</h1>
-    <p class="brew-location">Carrum Downs, Victoria</p>
+      <h1 class="brew-name">Dainton Beer</h1>
+      <p class="brew-location">Carrum Downs, Victoria</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Dainton Beer is a family-owned craft brewery based in Carrum Downs, Victoria. Known for its inventive and flavorful beers, the brewery offers a core range alongside a variety of limited seasonal brews. Their taphouses in Carrum Downs and Croydon provide a welcoming environment for patrons to sample their creations. The brewery prides itself on producing some of the most inventive and delicious beers in Australia. With a focus on quality and creativity, Dainton Beer continues to make a significant impact on the Australian craft beer landscape.</p>
+
+      <div class="brew-links"><a href="https://www.dainton.beer/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/dainton.beer" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Dainton Beer is a family-owned craft brewery based in Carrum Downs, Victoria. Known for its inventive and flavorful beers, the brewery offers a core range alongside a variety of limited seasonal brews. Their taphouses in Carrum Downs and Croydon provide a welcoming environment for patrons to sample their creations. The brewery prides itself on producing some of the most inventive and delicious beers in Australia. With a focus on quality and creativity, Dainton Beer continues to make a significant impact on the Australian craft beer landscape.</p>
-
-    <div class="brew-links"><a href="https://www.dainton.beer/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/dainton.beer" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/dainton-carrum-downs.jpg" alt="Dainton Brewery" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -534,9 +535,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">4 Beers Reviewed</h2>
+    <h2 class="section-heading">4 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -610,6 +612,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -618,10 +621,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

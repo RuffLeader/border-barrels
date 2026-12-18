@@ -6,6 +6,8 @@
   <title>Rocky Ridge Brewing Co. | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/rocky-ridge-brewing-co.html">
   <meta name="description" content="Rocky Ridge Brewing Co. – independent Australian craft brewery from Jindong, Western Australia. 4 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Rocky Ridge Brewing Co., Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/rocky-ridge.png" alt="Rocky Ridge Brewing Co. logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/rocky-ridge.png" alt="Rocky Ridge Brewing Co. logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Rocky Ridge Brewing Co.</h1>
-    <p class="brew-location">Jindong, Western Australia</p>
+      <h1 class="brew-name">Rocky Ridge Brewing Co.</h1>
+      <p class="brew-location">Jindong, Western Australia</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">An independent, family-run brewery based on a 100-year-old family farm in Jindong, Western Australia. Their philosophy centers around producing world-class craft beer with a wholehearted commitment to heavy environmental responsibility, aiming for net zero while continuously improving their energy and water efficiency. Rocky Ridge offers a core range of beers—such as their Jindong Juicy Pale Ale and Ace IPA—alongside experimental limited releases, aiming to push the boundaries of craft beer while keeping impact low. They also operate a venue in a restored 1920s cottage in Busselton, providing a relaxed space for visitors to enjoy their fresh beers on tap.</p>
+
+      <div class="brew-links"><a href="https://www.rockyridgebrewing.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/rockyridgebrewing/" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">An independent, family-run brewery based on a 100-year-old family farm in Jindong, Western Australia. Their philosophy centers around producing world-class craft beer with a wholehearted commitment to heavy environmental responsibility, aiming for net zero while continuously improving their energy and water efficiency. Rocky Ridge offers a core range of beers—such as their Jindong Juicy Pale Ale and Ace IPA—alongside experimental limited releases, aiming to push the boundaries of craft beer while keeping impact low. They also operate a venue in a restored 1920s cottage in Busselton, providing a relaxed space for visitors to enjoy their fresh beers on tap.</p>
-
-    <div class="brew-links"><a href="https://www.rockyridgebrewing.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/rockyridgebrewing/" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/rocky-ridge-burswood.jpg" alt="Burswood Beerhall" loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -550,9 +551,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">4 Beers Reviewed</h2>
+    <h2 class="section-heading">4 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -626,6 +628,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -634,10 +637,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

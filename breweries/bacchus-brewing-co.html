@@ -6,6 +6,8 @@
   <title>Bacchus Brewing Co. | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="https://borderbarrels.com/breweries/bacchus-brewing-co.html">
   <meta name="description" content="Bacchus Brewing Co. – independent Australian craft brewery from Capalaba, Queensland. 3 beers reviewed on Border Barrels.">
   <meta name="keywords" content="Bacchus Brewing Co., Australian craft brewery, craft beer, Border Barrels, BBBRS">
@@ -472,8 +474,6 @@
       padding-bottom: 3rem;
     }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -499,24 +499,25 @@
 </header>
 
 <main class="brew-page-wrap">
-  <div class="brew-hero">
-    <a href="/breweries/index.html" class="back-link">← All Breweries</a>
+  <div class="container" id="brewery-container">
+    <div class="brew-hero">
+      <a href="/breweries/index.html" class="back-link">← All Breweries</a>
 
-    <img src="/media/logos/bacchus-brewing-co.png" alt="Bacchus Brewing Co. logo" class="brew-logo" loading="lazy">
+      <img src="/media/logos/bacchus-brewing-co.png" alt="Bacchus Brewing Co. logo" class="brew-logo" loading="lazy">
 
-    <h1 class="brew-name">Bacchus Brewing Co.</h1>
-    <p class="brew-location">Capalaba, Queensland</p>
+      <h1 class="brew-name">Bacchus Brewing Co.</h1>
+      <p class="brew-location">Capalaba, Queensland</p>
 
-    <div class="brew-badges">
-      <span class="brew-badge badge-indep">Independent</span>
+      <div class="brew-badges">
+        <span class="brew-badge badge-indep">Independent</span>
+      </div>
+
+      <p class="brew-description">Bacchus Brewing Co. is an award-winning microbrewery located in the Redlands Coast hinterland suburb of Capalaba, just 20 minutes' drive from the centre of Brisbane. We are renowned for producing some of Australia's most interesting, diverse, and distinct craft beer flavours while also brewing and perfecting the more classic styles. Established in 2005, we offer bespoke brewing services, creating individually tailored beers for the trade and public. Our brewery features over 23 taps, many of which are available to purchase in handy 5L party kegs. We are also Australia's premier homebrew store, offering a wide range of quality equipment and fresh ingredients.</p>
+
+      <div class="brew-links"><a href="https://www.bacchusbrewing.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/bacchus_brewing/" target="_blank" rel="noopener">📷 Instagram</a></div>
     </div>
 
-    <p class="brew-description">Bacchus Brewing Co. is an award-winning microbrewery located in the Redlands Coast hinterland suburb of Capalaba, just 20 minutes' drive from the centre of Brisbane. We are renowned for producing some of Australia's most interesting, diverse, and distinct craft beer flavours while also brewing and perfecting the more classic styles. Established in 2005, we offer bespoke brewing services, creating individually tailored beers for the trade and public. Our brewery features over 23 taps, many of which are available to purchase in handy 5L party kegs. We are also Australia's premier homebrew store, offering a wide range of quality equipment and fresh ingredients.</p>
-
-    <div class="brew-links"><a href="https://www.bacchusbrewing.com.au/" target="_blank" rel="noopener">🌐 Website</a><a href="https://www.instagram.com/bacchus_brewing/" target="_blank" rel="noopener">📷 Instagram</a></div>
-  </div>
-
-  <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
+    <h2 class="section-heading">Taprooms</h2><div class="taprooms-grid">
   <div class="taproom-card">
     <img src="/media/taprooms/bacchus-taproom.jpg" alt="Bacchus Brewing Co." loading="lazy" class="taproom-img">
     <div class="taproom-info">
@@ -526,9 +527,10 @@
     </div>
   </div></div>
 
-  <h2 class="section-heading">3 Beers Reviewed</h2>
+    <h2 class="section-heading">3 Beers Reviewed</h2>
 
-  <div id="beers-grid"></div>
+    <div id="beers-grid"></div>
+  </div>
 </main>
 
 
@@ -602,6 +604,7 @@
   </div>
 </footer>
 
+<script src="/breweries.js"></script>
 <script src="/beers.js"></script>
 <script>
   function getQueryParam(name) {
@@ -610,10 +613,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 
