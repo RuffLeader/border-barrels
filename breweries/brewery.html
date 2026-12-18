@@ -7,7 +7,7 @@
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
   <style>
-    body { font-family: 'Segoe UI', sans-serif; color: #002157; margin: 0; padding: 0; line-height: 1.6; }
+    body { color: #002157; margin: 0; padding: 0; line-height: 1.6; }
     .container { max-width: 1100px; margin: 0 auto; padding: 1rem; text-align: center; }
     .back-button { display: inline-block; margin: 1rem 0; padding: 6px 12px; background: #002157; color: white; border-radius: 6px; font-weight: bold; }
     .back-button:hover { background: #004080; }
@@ -270,7 +270,6 @@
       padding: 0.6em 1.2em;
       background: #ffb400;
       color: #002157;
-      font-family: 'Segoe UI', sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
       border-radius: 6px;
@@ -291,7 +290,6 @@
       padding: 0.6em 1.2em;
       background: transparent;
       color: #ffb400;
-      font-family: 'Segoe UI', sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
       border-radius: 6px;
@@ -320,6 +318,8 @@
   <meta property="og:image" content="https://borderbarrels.com/logo.png">
   <meta property="og:url" content="https://borderbarrels.com/breweries/brewery.html">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -445,10 +445,17 @@
   }
 
   function renderBreweryPage() {
-    const name = decodeURIComponent(getQueryParam('name'));
-    if (!name) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const rawName = getQueryParam('name');
+    if (!rawName) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+    const name = decodeURIComponent(rawName);
     const brewery = breweries.find(b => b.name === name);
     if (!brewery) { document.getElementById('brewery-container').textContent = 'Brewery not found'; return; }
+
+    if (window.location.pathname.endsWith('/brewery.html')) {
+      const slug = brewery.name.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      window.location.replace(`/breweries/${slug}.html`);
+      return;
+    }
 
     const page = document.getElementById('brewery-container');
 

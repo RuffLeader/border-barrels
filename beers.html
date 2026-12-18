@@ -9,7 +9,6 @@
   <style>
 
     body {
-      font-family: 'Segoe UI', sans-serif;
       color: #002157;
       margin: 0;
       padding: 0;
@@ -50,8 +49,7 @@
       outline: none;
       box-sizing: border-box;
       color: #002157;
-      font-family: 'Segoe UI', sans-serif;
-    }
+      }
 
     #commands input#search::placeholder { color: #7a8fa6; }
 
@@ -68,7 +66,6 @@
       font-size: 1rem;
       cursor: pointer;
       border-radius: 0 4px 4px 0;
-      font-family: 'Segoe UI', sans-serif;
       transition: background-color 0.2s, border-color 0.2s;
       white-space: nowrap;
     }
@@ -84,7 +81,6 @@
       font-size: 1rem;
       cursor: pointer;
       border-radius: 4px;
-      font-family: 'Segoe UI', sans-serif;
       text-decoration: none;
       display: inline-block;
       transition: background-color 0.2s, border-color 0.2s;
@@ -124,7 +120,6 @@
       border-radius: 4px;
       background: #fff;
       color: #002157;
-      font-family: 'Segoe UI', sans-serif;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
@@ -178,7 +173,6 @@
       border: 1px solid #002157;
       border-radius: 4px;
       color: #002157;
-      font-family: 'Segoe UI', sans-serif;
       font-size: 0.88rem;
       padding: 0.3em 0.6em;
       outline: none;
@@ -400,7 +394,6 @@
       padding: 0.6em 1.2em;
       background: #ffb400;
       color: #002157;
-      font-family: 'Segoe UI', sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
       border-radius: 6px;
@@ -421,7 +414,6 @@
       padding: 0.6em 1.2em;
       background: transparent;
       color: #ffb400;
-      font-family: 'Segoe UI', sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
       border-radius: 6px;
@@ -474,6 +466,8 @@
   <meta property="og:image" content="https://borderbarrels.com/logo.png">
   <meta property="og:url" content="https://borderbarrels.com/beers.html">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
 
@@ -758,7 +752,8 @@
 
     document.getElementById('modal-style').textContent = beer.style;
     document.getElementById('modal-name').textContent = beer.name;
-    document.getElementById('modal-brewery').innerHTML = `<strong>Brewery:</strong> ${beer.brewery}`;
+    const brewSlug = String(beer.brewery || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+    document.getElementById('modal-brewery').innerHTML = `<strong>Brewery:</strong> <a href="/breweries/${brewSlug}.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px;">${beer.brewery} →</a>`;
 
     document.getElementById('modal-stats').innerHTML = `
       <div class="modal-stat"><span class="key">BBBRS Score</span><span class="val">${beer.bbbrsScore} <span style="color:rgba(255,255,255,0.4)">•</span> #${beer.bbbrsRank}</span></div>

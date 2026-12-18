@@ -300,6 +300,8 @@ def render_brewery_page(b):
   <title>{name} | Border Barrels</title>
   <script src="/nav.js" defer></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="canonical" href="{page_url}">
   <meta name="description" content="{seo_description}">
   <meta name="keywords" content="{name}, Australian craft brewery, craft beer, Border Barrels, BBBRS">

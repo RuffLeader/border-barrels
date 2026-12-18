@@ -11,7 +11,6 @@
   <style>
 /* === Base Styles === */
 body {
-  font-family: 'Segoe UI', sans-serif;
   color: #002157;
   margin: 0;
   padding: 0;
@@ -823,6 +822,8 @@ main {
   <meta property="og:image" content="https://borderbarrels.com/logo.png">
   <meta property="og:url" content="https://borderbarrels.com/episodes.html">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/logo.png">
 </head>
 <body>
   <header class="site-header">
@@ -1332,11 +1333,14 @@ function openEpisodeModal(ep) {
   if (episodeBreweries.length > 0) {
     breweriesSectionTitle.style.display = 'block';
     modalBreweriesList.style.display = 'flex';
-    modalBreweriesList.innerHTML = episodeBreweries.map(br => `
-      <a href="/breweries/brewery.html?name=${encodeURIComponent(br.name)}" class="modal-brewery-link">
+    modalBreweriesList.innerHTML = episodeBreweries.map(br => {
+      const slug = String(br.name || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').trim().replace(/^-+|-+$/g, '');
+      return `
+      <a href="/breweries/${slug}.html" class="modal-brewery-link">
         ${br.name}
       </a>
-    `).join('');
+    `;
+    }).join('');
   } else {
     breweriesSectionTitle.style.display = 'none';
     modalBreweriesList.style.display = 'none';
